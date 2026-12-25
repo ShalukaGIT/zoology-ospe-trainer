@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EFF5E6" />
+  <title>ZOO1121 OSPE Trainer — League Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell" id="appShell">
+    <header class="hud-header">
+      <div class="hud-top-row">
+        <button type="button" class="league-chip" id="leagueChipBtn" title="View all leagues">
+          <span class="league-chip-icon" id="curLeagueIcon"></span>
+          <span class="league-chip-text">
+            <span class="league-chip-name" id="curLeagueName">Protozoa</span>
+            <span class="league-chip-xp" id="curLeagueXp">0 XP</span>
+          </span>
+        </button>
+
+        <div class="hud-controls">
+          <span class="streak-pill" id="streakText">🔥 0</span>
+          <button type="button" class="icon-btn" id="muteBtn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+        </div>
+      </div>
+
+      <div class="chubby-bar-row">
+        <div class="chubby-track">
+          <div class="chubby-fill" id="chubbyFill"></div>
+          <div class="chubby-label" id="chubbyLabel">0 / 250 XP to Porifera</div>
+        </div>
+        <div class="next-league-badge" id="nextLeagueBadge" title="Next League"></div>
+      </div>
+    </header>
+
+    <div class="mode-strip">
+      <button type="button" class="mode-btn active" id="modePracticeBtn">Practice Mode (140)</button>
+      <button type="button" class="mode-btn" id="modeCircuitBtn">⏱ OSPE Bell Circuit (10)</button>
+    </div>
+
+    <div class="filter-row">
+      <select class="prac-select" id="pracFilter" aria-label="Filter by Practical"></select>
+      <span class="timer-badge hidden" id="timerBadge">⏱ 2:00</span>
+    </div>
+
+    <main>
+      <section class="station-card" id="stationCard"></section>
+    </main>
+  </div>
+
+  <!-- League-Up Celebration Modal -->
+  <div class="modal-backdrop hidden" id="leagueModalBackdrop" role="dialog" aria-modal="true">
+    <div class="league-modal">
+      <span class="league-modal-eyebrow">New League Reached!</span>
+      <div class="league-modal-art" id="leagueModalArt"></div>
+      <h2 id="leagueModalTitle">Porifera League!</h2>
+      <p id="leagueModalSub"></p>
+      <button type="button" class="primary-btn" id="closeLeagueModalBtn">Continue to Next Bar →</button>
+    </div>
+  </div>
+
+  <!-- All Leagues Ladder Modal -->
+  <div class="modal-backdrop hidden" id="ladderModalBackdrop" role="dialog" aria-modal="true">
+    <div class="league-modal">
+      <span class="league-modal-eyebrow">ZOO1121 Leagues</span>
+      <h2 style="margin-bottom:12px;">League Ladder</h2>
+      <div class="ladder-list" id="ladderList"></div>
+      <div class="action-row">
+        <button type="button" class="secondary-btn" id="resetProgressBtn">Reset XP</button>
+        <button type="button" class="primary-btn" id="closeLadderBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <button type="button" class="lb-close" id="lbCloseBtn">Close ✕</button>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="Zoomed specimen" />
+    </div>
+  </div>
+
+  <script src="badges.js"></script>
+  <script src="stations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
